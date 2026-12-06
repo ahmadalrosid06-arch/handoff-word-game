@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HANDOFF! — the two-letter word chain game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="table">
+
+  <header class="masthead">
+    <h1 class="logo">HANDOFF<span class="logo-bang">!</span></h1>
+    <p class="tagline">the two-letter word chain game</p>
+  </header>
+
+  <!-- HOW TO PLAY -->
+  <section id="screen-howto" class="screen">
+    <h2 class="screen-title">How to play</h2>
+    <p class="rule-lead">Every word hands you the start of the next one.</p>
+    <div class="example-chain" aria-label="Example chain">
+      <span class="tile">PLAN<span class="tail">ET</span></span>
+      <span class="arrow">➜</span>
+      <span class="tile"><span class="head">ET</span>CH</span>
+      <span class="arrow">➜</span>
+      <span class="tile"><span class="head">CH</span>AIN</span>
+      <span class="arrow">➜</span>
+      <span class="tile"><span class="head">IN</span>TO</span>
+      <span class="arrow">➜</span>
+      <span class="tile ghost">?</span>
+    </div>
+    <ol class="rules">
+      <li><strong>The handoff:</strong> your word must <em>begin</em> with the <em>last two letters</em> of the word before it.</li>
+      <li><strong>Real words only:</strong> 3+ letters, in the built-in dictionary, and never repeated in a run.</li>
+      <li><strong>Beat the clock:</strong> you get <strong>20 seconds</strong> per word. Time out and the run ends.</li>
+      <li><strong>Score:</strong> each word earns its <em>length squared</em> (a 6-letter word = 36). Every 5th word in your chain adds a <strong>+50 streak bonus</strong>.</li>
+      <li><strong>Stuck?</strong> A hint names a word that works — it costs 15 points.</li>
+    </ol>
+    <p class="controls-line"><strong>Controls:</strong> type the word, press <kbd>Enter</kbd>. Buttons work with the mouse too.</p>
+    <button id="start-button" class="big-button" type="button">▶ Start the chain</button>
+  </section>
+
+  <!-- PLAYING -->
+  <section id="screen-play" class="screen" hidden>
+    <div class="hud">
+      <div class="hud-cell"><span class="hud-label">Score</span><span id="hud-score" class="hud-value">0</span></div>
+      <div class="hud-cell"><span class="hud-label">Chain</span><span id="hud-chain" class="hud-value">1</span></div>
+      <div class="hud-cell"><span class="hud-label">Moves left</span><span id="hud-moves" class="hud-value">0</span></div>
+      <div class="hud-cell"><span class="hud-label">Best</span><span id="hud-best" class="hud-value">0</span></div>
+    </div>
+    <div class="timer-track"><div id="timer-bar" class="timer-bar"></div><span id="timer-text" class="timer-text">20</span></div>
+    <div id="chain" class="chain"></div>
+    <p id="feedback" class="feedback">Your move!</p>
+    <form id="play-form" class="play-form" autocomplete="off">
+      <span id="prefix-chip" class="prefix-chip">ET</span>
+      <input id="word-input" class="word-input" type="text" placeholder="…type the rest" aria-label="Your next word">
+      <button class="big-button go-button" type="submit">Play ➜</button>
+    </form>
+    <div class="play-actions">
+      <button id="hint-button" class="small-button" type="button">💡 Hint (−15)</button>
+      <button id="giveup-button" class="small-button danger" type="button">Give up</button>
+    </div>
+  </section>
+
+  <!-- GAME OVER -->
+  <section id="screen-end" class="screen" hidden>
+    <h2 id="end-title" class="screen-title">Time's up!</h2>
+    <p id="end-reason" class="end-reason"></p>
+    <div class="final-score"><span class="hud-label">Final score</span><span id="final-score" class="final-score-value">0</span></div>
+    <p class="best-line">Best score: <strong id="best-score">0</strong> · Chain length: <strong id="final-chain-length">0</strong> words</p>
+    <h3 class="chain-heading">Your chain</h3>
+    <div id="final-chain" class="chain final"></div>
+    <button id="again-button" class="big-button" type="button">↻ Play again</button>
+  </section>
+
+  <footer class="colophon">One dictionary, no network, no mercy from the clock.</footer>
+</main>
+<script src="src/words.js"></script>
+<script src="src/game.js"></script>
+<script src="src/ui.js"></script>
+</body>
+</html>
